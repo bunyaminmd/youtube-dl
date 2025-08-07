@@ -1,0 +1,5 @@
+yt-dlp==2025.01.08
+# ffmpeg is required at runtime for merging and audio extraction. Install via your package manager:
+#   - Debian/Ubuntu: sudo apt-get update && sudo apt-get install -y ffmpeg
+#   - Arch: sudo pacman -S ffmpeg
+#   - macOS (Homebrew): brew install ffmpeg
