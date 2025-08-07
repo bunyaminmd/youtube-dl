@@ -1444,3 +1444,61 @@ It may sound strange, but some bug reports we receive are completely unrelated t
 youtube-dl is released into the public domain by the copyright holders.
 
 This README file was originally written by [Daniel Bolton](https://github.com/dbbolton) and is likewise released into the public domain.
+
+# YouTube Downloader (yt-dlp based)
+
+A simple, powerful CLI to download YouTube videos or audio using `yt-dlp`.
+
+## Install
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+# Ensure ffmpeg is installed on your system
+```
+
+## Usage
+
+```bash
+python yt_downloader.py <URL_OR_PLAYLIST> [options]
+```
+
+### Common examples
+
+- Video (best available):
+  ```bash
+  python yt_downloader.py https://www.youtube.com/watch?v=XXXX -p downloads
+  ```
+
+- Audio only MP3:
+  ```bash
+  python yt_downloader.py https://www.youtube.com/watch?v=XXXX --audio-only --audio-format mp3 -p downloads/audio
+  ```
+
+- From a file of URLs:
+  ```bash
+  python yt_downloader.py --urls-file urls.txt -p downloads
+  ```
+
+- With subtitles and embed them:
+  ```bash
+  python yt_downloader.py https://www.youtube.com/watch?v=XXXX --subtitles --sub-langs en,tr --embed-subtitles
+  ```
+
+- Playlist subset (items 1-5 and 10):
+  ```bash
+  python yt_downloader.py PLAYLIST_URL --playlist-items 1-5,10
+  ```
+
+### Options (partial)
+- `-p, --path`: Output directory
+- `-o, --output`: Output template (default `%(title)s.%(ext)s`)
+- `-f, --format`: Video format selector (default `bv*+ba/b`)
+- `--audio-only`: Audio-only mode
+- `--audio-format`: mp3, m4a, wav, flac, opus, vorbis, aac, alac
+- `--subtitles`, `--sub-langs`, `--embed-subtitles`
+- `--cookies`: Cookie file for age-restricted/private videos
+- `--proxy`, `--rate-limit`
+
+Run `python yt_downloader.py -h` to see full help.
